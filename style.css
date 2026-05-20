@@ -1,0 +1,882 @@
+/* ============================================================
+   LUXURY FINE DINING WEBSITE – MICHELIN 3 STARS STYLE
+   Design by Luxury Refinement – Premium Visual Enhancement
+   ============================================================ */
+
+/* Variables */
+:root {
+    --color-black-soft: #0B0B0B;
+    --color-white-warm: #F5F2EA;
+    --color-gold-accent: #C2A46B;
+    --color-black-deep: #050505;
+    --color-beige-luxury: #E8E3D8;
+    --color-gray-anthracite: #1A1A1A;
+    --font-title: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+    --transition-slow: all 0.35s ease;
+    --transition-smooth: all 0.5s ease-out;
+}
+
+/* Global Reset */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; background: var(--color-black-soft); }
+body { 
+    font-family: var(--font-body); 
+    color: var(--color-white-warm); 
+    background: var(--color-black-soft);
+    line-height: 1.85;
+    letter-spacing: 0.5px;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; border: none; background: none; }
+
+/* Layout Helpers */
+.container { 
+    width: min(90%, 1200px); 
+    margin: 0 auto; 
+    padding: 4rem 0; 
+    position: relative; 
+}
+.container::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border: 1px solid var(--color-gold-accent);
+    border-radius: 8px;
+    pointer-events: none;
+    opacity: 0.12;
+}
+.flex { display: flex; align-items: center; justify-content: space-between; }
+.grid { display: grid; gap: 2rem; }
+
+/* Animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes spin { 
+    to { transform: rotate(360deg); } 
+}
+@keyframes bounce { 
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+}
+
+/* Loader */
+#loader { display: none; }
+.spinner { 
+    width: 60px; 
+    height: 60px; 
+    border: 3px solid var(--color-gold-accent); 
+    border-top-color: transparent; 
+    border-radius: 50%; 
+    animation: spin 1s linear infinite; 
+}
+
+/* ============================================================
+   NAVBAR – Minimal Luxury
+   ============================================================ */
+.navbar { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    padding: 1.5rem 0; 
+    transition: var(--transition-smooth); 
+    backdrop-filter: blur(12px); 
+    background: rgba(11, 11, 11, 0.08);
+    border-bottom: 1px solid rgba(194, 164, 107, 0.08);
+    z-index: 10;
+}
+
+.nav-container { 
+    max-width: 1200px; 
+    margin: auto; 
+    padding: 0 3rem; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+}
+
+.logo { 
+    font-family: var(--font-title); 
+    font-size: 1.5rem; 
+    color: var(--color-gold-accent); 
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.nav-links { 
+    list-style: none; 
+    display: flex; 
+    gap: 2.5rem; 
+}
+
+.nav-links a { 
+    font-weight: 400; 
+    position: relative; 
+    letter-spacing: 0.4px; 
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links a::after { 
+    content: ''; 
+    position: absolute; 
+    height: 1px; 
+    width: 0; 
+    left: 0; 
+    bottom: -5px; 
+    background: var(--color-gold-accent); 
+    transition: width 0.4s ease-out; 
+}
+
+.nav-links a:hover::after { width: 100%; }
+.nav-links a:hover { color: var(--color-gold-accent); }
+
+.cta { 
+    padding: 0.7rem 1.5rem; 
+    border: 1px solid var(--color-gold-accent); 
+    border-radius: 2px; 
+    font-weight: 400; 
+    letter-spacing: 0.4px;
+    font-size: 0.9rem;
+    transition: var(--transition-slow); 
+}
+
+.cta:hover { 
+    background: rgba(194, 164, 107, 0.08); 
+    color: var(--color-gold-accent); 
+}
+
+.hamburger { 
+    display: none; 
+    flex-direction: column; 
+    gap: 5px; 
+}
+
+.hamburger span { 
+    width: 25px; 
+    height: 2px; 
+    background: #fff; 
+    transition: var(--transition-slow); 
+}
+
+.navbar.scrolled { 
+    background: rgba(10, 10, 10, 0.92);
+    border-bottom: 1px solid rgba(194, 164, 107, 0.1);
+    backdrop-filter: blur(15px);
+}
+
+.nav-links.open { 
+    display: flex; 
+    flex-direction: column; 
+    position: absolute; 
+    top: 100%; 
+    left: 0; 
+    width: 100%; 
+    background: var(--color-black-deep); 
+    padding: 1.5rem 0; 
+}
+
+/* Intro Background */
+.intro-bg { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100vh; 
+    overflow: hidden; 
+    z-index: 0; 
+}
+
+.intro-bg img.bg-blur { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    filter: blur(10px) brightness(0.55); 
+}
+
+.hero { position: relative; z-index: 1; }
+.intro-bg.hidden { display: none; }
+
+/* ============================================================
+   HERO SECTION – Cinematographic
+   ============================================================ */
+.hero { 
+    position: relative; 
+    height: 100vh; 
+    overflow: hidden; 
+}
+
+.hero-video { 
+    position: absolute; 
+    inset: 0; 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+}
+
+.premium-hero-overlay { 
+    position: absolute; 
+    inset: 0; 
+    background: rgba(0, 0, 0, 0.40);
+}
+
+.premium-hero-content { 
+    position: relative; 
+    z-index: 1; 
+    height: 100%; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    text-align: center; 
+    color: var(--color-white-warm);
+    padding: 3rem;
+}
+
+.premium-hero-title {
+    font-family: var(--font-title);
+    font-size: 3.8rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: 1px;
+    font-weight: 700;
+    animation: fadeInUp 1s ease-out forwards;
+    opacity: 0;
+    animation-delay: 0.3s;
+    line-height: 1.1;
+}
+
+.premium-hero-subtitle {
+    font-size: 1.3rem;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.5px;
+    animation: fadeInUp 1s ease-out forwards;
+    opacity: 0;
+    animation-delay: 0.6s;
+    font-weight: 300;
+}
+
+.premium-cta {
+    padding: 1rem 2.5rem;
+    background: var(--color-gold-accent);
+    color: var(--color-black-soft);
+    border: none;
+    border-radius: 2px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    font-size: 0.95rem;
+    font-family: var(--font-body);
+    transition: var(--transition-slow);
+    cursor: pointer;
+    animation: fadeInUp 1s ease-out forwards;
+    opacity: 0;
+    animation-delay: 0.9s;
+}
+
+.premium-cta:hover {
+    background: var(--color-white-warm);
+    color: var(--color-black-soft);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(194, 164, 107, 0.2);
+}
+
+.scroll-indicator { 
+    position: absolute; 
+    bottom: 2rem; 
+    left: 50%; 
+    transform: translateX(-50%); 
+    width: 30px; 
+    height: 50px; 
+    border: 1px solid var(--color-white-warm); 
+    border-radius: 25px;
+    opacity: 0.6;
+}
+
+.scroll-indicator span { 
+    display: block; 
+    width: 4px; 
+    height: 4px; 
+    background: var(--color-white-warm); 
+    border-radius: 50%; 
+    margin: 10px auto; 
+    animation: bounce 2s infinite; 
+}
+
+/* ============================================================
+   SECTIONS – Generic Premium Styling
+   ============================================================ */
+section { padding: 5rem 0; }
+
+h2 { 
+    font-family: var(--font-title); 
+    font-size: 2.8rem; 
+    text-align: center; 
+    margin-bottom: 3.5rem; 
+    color: var(--color-white-warm);
+    position: relative;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+h2::after { 
+    content: ''; 
+    display: block; 
+    width: 60px; 
+    height: 2px; 
+    background: var(--color-gold-accent); 
+    margin: 1rem auto 0; 
+    border-radius: 1px; 
+}
+
+/* Premium In-View Animations */
+.premium-section h2,
+.premium-hero-title,
+.premium-hero-subtitle,
+.premium-cta,
+.premium-gallery-img,
+.card {
+    opacity: 0;
+}
+
+.premium-section h2.in-view,
+.premium-hero-title.in-view,
+.premium-hero-subtitle.in-view,
+.premium-cta.in-view,
+.premium-gallery-img.in-view {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* ============================================================
+   CHEF SECTION – Asymmetric Layout
+   ============================================================ */
+.chef { background: var(--color-black-soft); position: relative; overflow: hidden; }
+
+.chef::before {
+    content: '';
+    position: absolute;
+    right: -200px;
+    top: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(194, 164, 107, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.chef .container { 
+    display: grid; 
+    grid-template-columns: 1.2fr 1fr; 
+    gap: 5rem; 
+    align-items: center;
+    padding: 5rem 0;
+    position: relative;
+    z-index: 1;
+}
+
+.premium-frame {
+    border: 1px solid var(--color-gold-accent);
+    border-radius: 8px;
+    box-shadow: 0 20px 40px rgba(194, 164, 107, 0.15);
+    overflow: hidden;
+    animation: fadeInUp 1s ease-out;
+}
+
+.premium-frame img { 
+    display: block; 
+    width: 100%; 
+    height: auto;
+}
+
+.chef-story {
+    animation: fadeInUp 1s ease-out;
+    animation-delay: 0.2s;
+}
+
+.chef-story h2 { 
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+    text-align: left;
+    margin-top: 0;
+    animation: none;
+}
+
+.chef-story h2::after { margin: 1rem 0; }
+
+.chef-bio { 
+    font-style: italic; 
+    margin-bottom: 1.5rem; 
+    color: var(--color-beige-luxury);
+    letter-spacing: 0.4px;
+    line-height: 1.9;
+}
+
+.chef-story p { 
+    margin-bottom: 1.5rem;
+    line-height: 1.9;
+    letter-spacing: 0.4px;
+}
+
+.signature { 
+    font-family: var(--font-title); 
+    font-style: italic; 
+    margin-top: 2rem;
+    color: var(--color-gold-accent);
+    font-size: 1.1rem;
+}
+
+/* ============================================================
+   EXPERIENCE CARDS – Clean Grid Layout
+   ============================================================ */
+.experience { background: var(--color-black-soft); position: relative; }
+
+.experience::after {
+    content: '';
+    position: absolute;
+    left: -150px;
+    bottom: -150px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(194, 164, 107, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.experience .cards { 
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    animation: fadeInUp 1s ease-out;
+    position: relative;
+    z-index: 1;
+}
+
+.card { 
+    position: relative; 
+    overflow: hidden; 
+    border-radius: 12px; 
+    cursor: pointer;
+    border: 2px solid rgba(194, 164, 107, 0.3);
+    transition: var(--transition-slow);
+    aspect-ratio: 0.8;
+    opacity: 0;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    group: card;
+}
+
+.card.in-view {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.card img { 
+    transition: var(--transition-smooth);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.9);
+}
+
+.card:hover img { 
+    transform: scale(1.08);
+    filter: brightness(0.7);
+}
+
+.card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(194, 164, 107, 0.15) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+    opacity: 0;
+    transition: opacity 0.4s ease-out;
+    backdrop-filter: blur(2px);
+}
+
+.card:hover .card-overlay {
+    opacity: 1;
+}
+
+.card h3 { 
+    color: var(--color-white-warm);
+    font-family: var(--font-title);
+    font-size: 1.6rem;
+    font-weight: 700;
+    z-index: 2;
+    margin-bottom: 0.8rem;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.card-overlay p {
+    color: var(--color-white-warm);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    font-weight: 400;
+}
+
+/* ============================================================
+   MENU SECTION – Elegant Column Layout
+   ============================================================ */
+.menu { background: var(--color-black-deep); position: relative; overflow: hidden; }
+
+.menu::before {
+    content: '';
+    position: absolute;
+    right: -100px;
+    top: 50%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(194, 164, 107, 0.08) 0%, transparent 70%);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.menu-categories { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 3.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.category h3 { 
+    font-family: var(--font-title); 
+    margin-bottom: 1.5rem; 
+    color: var(--color-gold-accent);
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(194, 164, 107, 0.3);
+}
+
+.category ul { 
+    list-style: none;
+}
+
+.category li { 
+    display: flex; 
+    justify-content: space-between; 
+    padding: 0.8rem 0; 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+}
+
+.category li span:last-child {
+    color: var(--color-gold-accent);
+    font-weight: 500;
+}
+
+/* ============================================================
+   GALLERY MASONRY – Premium Grid
+   ============================================================ */
+.gallery { background: var(--color-black-soft); position: relative; }
+
+.gallery::before {
+    content: '';
+    position: absolute;
+    left: -100px;
+    top: -100px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(194, 164, 107, 0.07) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.masonry { 
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    margin: 0;
+    height: 280px;
+}
+
+.gallery-item-2 {
+    grid-column: 2 / 3;
+    grid-row: 1 / 3;
+    height: auto;
+}
+
+.gallery-item-4 {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+    height: 280px;
+}
+
+.premium-gallery-img {
+    width: 100%;
+    margin-bottom: 0;
+    border: 2px solid rgba(194, 164, 107, 0.35);
+    border-radius: 12px;
+    box-shadow: 0 25px 60px rgba(194, 164, 107, 0.15), 0 10px 30px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.95);
+}
+
+.premium-gallery-img.in-view {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.premium-gallery-img:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+    box-shadow: 0 35px 80px rgba(194, 164, 107, 0.25), 0 15px 40px rgba(0, 0, 0, 0.7);
+}
+
+figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.8) 50%, rgba(0, 0, 0, 0.95) 100%);
+    padding: 2rem 1.5rem 1.5rem;
+    color: var(--color-white-warm);
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    opacity: 0;
+    transition: opacity 0.4s ease-out;
+}
+
+.gallery-item:hover figcaption {
+    opacity: 1;
+}
+
+/* ============================================================
+   RESERVATION SECTION – Premium Form Layout
+   ============================================================ */
+.reservation { background: var(--color-black-soft); position: relative; }
+
+.reservation::after {
+    content: '';
+    position: absolute;
+    right: -100px;
+    bottom: -100px;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(194, 164, 107, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.reservation .container { 
+    max-width: 700px; 
+    margin: auto; 
+    text-align: center;
+    padding: 4rem 0;
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.015);
+    border: 1px solid rgba(194, 164, 107, 0.1);
+    padding: 4rem;
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+}
+
+.form-grid { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 1.5rem; 
+    margin-bottom: 1.5rem;
+}
+
+input, textarea { 
+    width: 100%; 
+    padding: 1rem; 
+    border: 1px solid rgba(255, 255, 255, 0.15); 
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--color-white-warm); 
+    border-radius: 2px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+    transition: var(--transition-slow);
+}
+
+input::placeholder, textarea::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+input:focus, textarea:focus { 
+    outline: none; 
+    border-color: var(--color-gold-accent);
+    background: rgba(194, 164, 107, 0.03);
+}
+
+button[type="submit"] {
+    padding: 1rem 2.5rem;
+    background: var(--color-gold-accent);
+    color: var(--color-black-soft);
+    border: none;
+    border-radius: 2px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    font-size: 0.95rem;
+    font-family: var(--font-body);
+    transition: var(--transition-slow);
+    cursor: pointer;
+    margin-top: 1rem;
+}
+
+button[type="submit"]:hover {
+    background: var(--color-white-warm);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(194, 164, 107, 0.25);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer { 
+    background: var(--color-gray-anthracite); 
+    padding: 3rem 0; 
+    text-align: center;
+    border-top: 1px solid rgba(194, 164, 107, 0.1);
+}
+
+.footer .logo { 
+    font-size: 1.4rem; 
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.5px;
+}
+
+.footer .address,
+.footer .email {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.3px;
+}
+
+.social { 
+    margin: 1.5rem 0;
+}
+
+.social a { 
+    margin: 0 0.8rem; 
+    color: var(--color-white-warm); 
+    font-size: 1.1rem;
+    transition: color 0.3s;
+}
+
+.social a:hover { 
+    color: var(--color-gold-accent); 
+}
+
+.copyright {
+    font-size: 0.85rem;
+    margin-top: 1.5rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* ============================================================
+   RESPONSIVE DESIGN
+   ============================================================ */
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    
+    .chef .container { 
+        grid-template-columns: 1fr; 
+        gap: 2.5rem;
+    }
+    
+    .experience .cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .card:nth-child(1) {
+        grid-column: 1;
+        grid-row: auto;
+    }
+    
+    .card:nth-child(2) {
+        grid-column: 1;
+        grid-row: auto;
+    }
+    
+    .card:nth-child(3) {
+        grid-column: 1;
+        grid-row: auto;
+    }
+    
+    .card:nth-child(4) {
+        grid-column: 1;
+        grid-row: auto;
+        max-width: 100%;
+    }
+    
+    .menu-categories { 
+        grid-template-columns: 1fr;
+    }
+    
+    .masonry {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .premium-gallery-img:nth-child(2) { 
+        grid-column: auto; 
+        grid-row: auto;
+    }
+    
+    .premium-hero-title { font-size: 2.8rem; }
+    .premium-hero-subtitle { font-size: 1.1rem; }
+    
+    .form-grid { grid-template-columns: 1fr; }
+    
+    section { padding: 3.5rem 0; }
+    .container { padding: 3.5rem 0; }
+    
+    .reservation .container {
+        padding: 3rem 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo { font-size: 1.2rem; }
+    .nav-container { padding: 0 1.5rem; }
+    
+    .premium-hero-title { font-size: 2rem; }
+    .premium-hero-subtitle { font-size: 1rem; }
+    
+    h2 { font-size: 2rem; }
+    
+    .masonry {
+        grid-template-columns: 1fr;
+    }
+    
+    .premium-gallery-img {
+        aspect-ratio: 1;
+    }
+    
+    .form-grid { grid-template-columns: 1fr; }
+    
+    section { padding: 2.5rem 0; }
+    .container { padding: 2.5rem 0; width: min(95%, 100%); }
+    
+    .hero { height: 70vh; }
+    
+    .reservation .container {
+        padding: 2rem 1.5rem;
+    }
+}

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chef Stellato – Fine Dining Italiano</title>
+    <meta name="description" content="Esperienza gastronomica ultra‑premium, cucina contemporanea italiana, prenotazioni online." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="loader" class="loader">
+        <div class="spinner"></div>
+    </div>
+
+      <header class="navbar premium-navbar" id="navbar">
+         <nav class="nav-container premium-nav" aria-label="Main navigation">
+            <a href="#" class="logo">Chef&nbsp;Carlo Cracco</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#chef">Chef</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#experience">Esperienze</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#reservation" class="cta">Prenota</a></li>
+                <li><a href="#contact">Contatti</a></li>
+            </ul>
+            <button class="hamburger" aria-label="Apri menu" aria-controls="mobile-menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <section class="intro-bg" aria-hidden="true">
+        <img src="assets/crack.png" alt="Background" class="bg-blur" loading="lazy" />
+    </section>
+      <section class="hero premium-hero" id="home">
+        <video class="hero-video" autoplay muted loop playsinline poster="assets/hero-poster.jpg">
+            <source src="assets/hero.mp4" type="video/mp4" />
+        </video>
+         <div class="hero-overlay premium-hero-overlay"></div>
+         <div class="hero-content premium-hero-content">
+             <h1 class="premium-hero-title">L’alta cucina italiana contemporanea</h1>
+             <p class="subtitle premium-hero-subtitle">Un viaggio sensoriale tra tradizione e innovazione</p>
+             <a href="#reservation" class="btn-primary premium-cta">Prenota la tua esperienza</a>
+            <div class="scroll-indicator"><span></span></div>
+        </div>
+    </section>
+
+      <section class="chef premium-section" id="chef">
+         <div class="container premium-container">
+         <div class="chef-image premium-frame premium-image-wrapper">
+                <img src="assets/carlo-cracco.png" alt="Chef stellato" loading="lazy" />
+            </div>
+         <article class="chef-story premium-text">
+                <h2>Il Maestro della Cucina</h2>
+                <p class="chef-bio">Carlo Cracco è uno degli chef più celebri della cucina italiana contemporanea. Nato a Vicenza nel 1965, ha lavorato con grandi maestri della gastronomia internazionale e ha conquistato stelle Michelin grazie alla sua cucina innovativa ed elegante. È noto anche al grande pubblico per la partecipazione a programmi televisivi di successo dedicati alla cucina.</p>
+                <p>Con più di 20 anni di esperienza e <strong>7 stelle Michelin</strong>, il nostro chef combina tradizione e avanguardia per creare piatti che raccontano storie.</p>
+                <p class="signature">— Chef Carlo Cracco</p>
+            </article>
+        </div>
+    </section>
+
+      <section class="experience premium-section" id="experience">
+         <div class="container premium-container">
+            <h2>Esperienze Gastronomiche</h2>
+            <div class="cards">
+                <article class="card">
+                    <img src="assets/piatto3.png" alt="Degustazione" loading="lazy" />
+                    <div class="card-overlay">
+                        <h3>Degustazione</h3>
+                        <p>Un percorso sensoriale di 7 portate con i migliori piatti della nostra cucina contemporanea</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="assets/piatto4.png" alt="Chef Table" loading="lazy" />
+                    <div class="card-overlay">
+                        <h3>Chef Table</h3>
+                        <p>Esperienza esclusiva a contatto diretto con lo chef e la brigata di cucina</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="assets/piatto5.png" alt="Wine Pairing" loading="lazy" />
+                    <div class="card-overlay">
+                        <h3>Wine Pairing</h3>
+                        <p>Abbinamenti vini curati da sommelier professionisti con vini di eccellenza internazionale</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="assets/piatto6.png" alt="Eventi Privati" loading="lazy" />
+                    <div class="card-overlay">
+                        <h3>Eventi Privati</h3>
+                        <p>Cena privata esclusiva per occasioni speciali con menu personalizzato</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+      <section class="menu premium-section" id="menu">
+         <div class="container premium-container">
+            <h2>Menu Gourmet</h2>
+            <div class="menu-categories">
+                <article class="category">
+                    <h3>Antipasti</h3>
+                    <ul>
+                        <li><span>Carpaccio di tonno rosso con caviale</span><span>€38</span></li>
+                        <li><span>Foie gras al tartufo nero</span><span>€42</span></li>
+                        <li><span>Ostriche con spuma di champagne</span><span>€32</span></li>
+                        <li><span>Burrata e pomodoro San Marzano</span><span>€26</span></li>
+                        <li><span>Gamberi bianchi e limone siciliano</span><span>€35</span></li>
+                    </ul>
+                </article>
+                <article class="category">
+                    <h3>Insalate e Contorni</h3>
+                    <ul>
+                        <li><span>Insalata di granchio con citronette</span><span>€28</span></li>
+                        <li><span>Barbabietola rossa e noci di macadamia</span><span>€22</span></li>
+                        <li><span>Finocchio selvatico e parmigiano reggiano</span><span>€24</span></li>
+                        <li><span>Asparagi bianchi con salsa olandese</span><span>€26</span></li>
+                    </ul>
+                </article>
+                <article class="category">
+                    <h3>Primi Piatti</h3>
+                    <ul>
+                        <li><span>Risotto al nero di seppia e bottarga</span><span>€48</span></li>
+                        <li><span>Tagliolini al limone e bottarga di muggine</span><span>€46</span></li>
+                        <li><span>Ravioli di ricotta e spinaci al burro nocciola</span><span>€42</span></li>
+                        <li><span>Pappardelle al ragù di lepre</span><span>€44</span></li>
+                        <li><span>Linguine con vongole veraci e prezzemolo</span><span>€45</span></li>
+                    </ul>
+                </article>
+                <article class="category">
+                    <h3>Secondi</h3>
+                    <ul>
+                        <li><span>Filetto di manzo Wagyu con riduzione balsamica</span><span>€78</span></li>
+                        <li><span>Branzino in crosta di sale con salsa limonata</span><span>€62</span></li>
+                        <li><span>Trota salmonata affumicata e olio di aneto</span><span>€56</span></li>
+                        <li><span>Oca selvatica in umido toscano</span><span>€65</span></li>
+                        <li><span>Ombrina con demi-glace di pesce</span><span>€58</span></li>
+                        <li><span>Ossobuco alla milanese con gremolata</span><span>€72</span></li>
+                    </ul>
+                </article>
+                <article class="category">
+                    <h3>Piatti Speciali</h3>
+                    <ul>
+                        <li><span>Scampi con aglio nero e zenzero</span><span>€68</span></li>
+                        <li><span>Polpo alla griglia con patate viola</span><span>€54</span></li>
+                        <li><span>Capasanta con beurre blanc</span><span>€64</span></li>
+                        <li><span>Turbot al cartoccio con verdure</span><span>€66</span></li>
+                    </ul>
+                </article>
+                <article class="category">
+                    <h3>Dolci Finali</h3>
+                    <ul>
+                        <li><span>Tortino al cioccolato fondente con gelato vaniglia</span><span>€28</span></li>
+                        <li><span>Soufflé al pistacchio di Bronte</span><span>€32</span></li>
+                        <li><span>Panna cotta ai frutti di bosco</span><span>€26</span></li>
+                        <li><span>Zabaione artigianale con amaretti</span><span>€24</span></li>
+                        <li><span>Millefoglie con crema pasticcera</span><span>€26</span></li>
+                        <li><span>Tiramisù classico del ristorante</span><span>€22</span></li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+      <section class="gallery premium-section" id="gallery">
+         <div class="container premium-container">
+            <h2>Gallery</h2>
+                <div class="masonry">
+                     <figure class="gallery-item gallery-item-1">
+                        <img class="premium-frame premium-gallery-img" src="assets/piatto1.png" alt="Piatti" loading="lazy" />
+                        <figcaption>Creazioni Culinarie</figcaption>
+                     </figure>
+                     <figure class="gallery-item gallery-item-2">
+                        <img class="premium-frame premium-gallery-img" src="assets/chefacunare.png" alt="Chef al lavoro" loading="lazy" />
+                        <figcaption>Chef al Lavoro</figcaption>
+                     </figure>
+                     <figure class="gallery-item gallery-item-3">
+                        <img class="premium-frame premium-gallery-img" src="assets/piatto2.png" alt="Dettagli ingredienti" loading="lazy" />
+                        <figcaption>Dettagli Ingredienti</figcaption>
+                     </figure>
+                     <figure class="gallery-item gallery-item-4">
+                        <img class="premium-frame premium-gallery-img" src="assets/interni.png" alt="Interni" loading="lazy" />
+                        <figcaption>Interni Raffinati</figcaption>
+                     </figure>
+                     <figure class="gallery-item gallery-item-5">
+                        <img class="premium-frame premium-gallery-img" src="assets/vino.png" alt="Vino" loading="lazy" />
+                        <figcaption>Selezione Vini</figcaption>
+                     </figure>
+                     <figure class="gallery-item gallery-item-6">
+                        <img class="premium-frame premium-gallery-img" src="assets/atmosfera.png" alt="Atmosfera" loading="lazy" />
+                        <figcaption>Atmosfera Esclusiva</figcaption>
+                     </figure>
+                </div>
+        </div>
+    </section>
+
+      <section class="reservation premium-section" id="reservation">
+         <div class="container premium-container">
+            <h2>Prenota il tuo tavolo</h2>
+            <form id="booking-form" novalidate>
+                <div class="form-grid">
+                    <input type="text" name="name" placeholder="Nome" required />
+                    <input type="email" name="email" placeholder="Email" required />
+                    <input type="tel" name="phone" placeholder="Telefono" required />
+                    <input type="date" name="date" required />
+                    <input type="time" name="time" required />
+                    <input type="number" name="people" placeholder="Persone" min="1" max="20" required />
+                </div>
+                <textarea name="notes" placeholder="Note (opzionali)" rows="3"></textarea>
+                <button type="submit" class="btn-primary">Invia prenotazione</button>
+            </form>
+        </div>
+    </section>
+
+     <footer class="footer" id="contact">
+        <div class="container">
+            <a href="#" class="logo">Chef&nbsp;Stellato</a>
+            <p class="address">Galleria Vittorio Emanuele II, 20121 Milano MI</p>
+            <p class="email">info@ristorantecracco.it</p>
+            <div class="social">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p class="copyright">© 2026 Chef Stellato. Tutti i diritti riservati.</p>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
+
